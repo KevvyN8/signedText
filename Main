@@ -1,0 +1,78 @@
+/*
+Welcome to JDoodle!
+
+You can execute code here in 88 languages. Right now you’re in the Java IDE.
+
+  1. Click the orange Execute button ▶ to execute the sample code below and see how it works.
+
+  2. Want help writing or debugging code? Type a query into JDroid on the right hand side ---------------->
+
+  3.Try the menu buttons on the left. Save your file, share code with friends and open saved projects.
+
+Want to change languages? Try the search bar up the top.
+*/
+
+public class SignedText
+{
+    private String firstName;
+    private String lastName;
+    
+    public SignedText(String _firstName, String _lastname)
+    {
+        firstName = _firstName;
+        lastName = _lastName;
+        
+    }
+    
+    public String getSignature()
+    {
+        
+        if (firstName.length() == 0)
+        {
+            
+            return lastName;
+        }
+        
+        else
+        
+        {
+        return (firstName.substring(0,1) + "-" + lastName);
+        }
+    }
+
+    public String addSignature( String text)
+    {
+
+        String sig = getSignature();
+
+        if (text.indexOf(sig) == -1)
+        {
+            return text + sig;
+        
+        }
+
+        else if (text.indexof(sig) == 0 /*sig # beginning*/)
+        {
+
+            return text.substring(sig.length()) + sig;
+        }
+
+        else /*its at the back so do nothing*/
+
+        {
+            return text;
+
+        }
+
+        
+
+
+
+
+    }
+    
+    
+    
+    
+}
+
